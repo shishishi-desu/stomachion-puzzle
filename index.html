@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Stomachion</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <div>
+          <h1>Stomachion</h1>
+          <p class="subtitle">14 pieces, one square.</p>
+          <p class="description">
+            14個のピースを動かして、正方形の箱に収める古典パズル。
+          </p>
+        </div>
+
+        <section class="controls" aria-label="操作パネル">
+          <div class="how-to-play">
+            <p>PC：ドラッグで移動 / 右クリックで回転</p>
+            <p>スマホ：ドラッグで移動 / タップで回転</p>
+          </div>
+          <div class="button-row">
+            <button id="hintButton" type="button">ヒント</button>
+            <button id="flipButton" type="button">反転</button>
+            <button id="resetButton" type="button">リセット</button>
+          </div>
+          <p id="statusMessage" class="status" aria-live="polite"></p>
+        </section>
+      </header>
+
+      <section class="puzzle-shell" aria-label="ストマキオン・パズル">
+        <svg
+          id="puzzleSvg"
+          viewBox="0 0 1040 760"
+          role="img"
+          aria-labelledby="svgTitle svgDescription"
+        >
+          <title id="svgTitle">Stomachion puzzle board</title>
+          <desc id="svgDescription">
+            正方形の箱と、ドラッグして動かせる14個の多角形ピース。
+          </desc>
+          <defs>
+            <pattern
+              id="paperGrain"
+              patternUnits="userSpaceOnUse"
+              width="42"
+              height="42"
+            >
+              <rect width="42" height="42" fill="#efe4c9" />
+              <path
+                d="M4 8 C11 5, 17 9, 24 6 S35 5, 39 10 M2 30 C10 33, 14 28, 22 31 S35 33, 41 29"
+                fill="none"
+                stroke="#b58f58"
+                stroke-width="0.55"
+                opacity="0.18"
+              />
+              <circle cx="11" cy="18" r="0.8" fill="#8f6a3d" opacity="0.13" />
+              <circle cx="31" cy="35" r="0.7" fill="#fff8e7" opacity="0.42" />
+              <circle cx="36" cy="14" r="0.55" fill="#7b5b35" opacity="0.12" />
+            </pattern>
+            <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow
+                dx="0"
+                dy="7"
+                stdDeviation="6"
+                flood-color="#2b2118"
+                flood-opacity="0.22"
+              />
+            </filter>
+            <filter id="overlapGlow" x="-25%" y="-25%" width="150%" height="150%">
+              <feDropShadow
+                dx="0"
+                dy="0"
+                stdDeviation="5"
+                flood-color="#a83d32"
+                flood-opacity="0.45"
+              />
+              <feDropShadow
+                dx="0"
+                dy="7"
+                stdDeviation="6"
+                flood-color="#2b2118"
+                flood-opacity="0.18"
+              />
+            </filter>
+          </defs>
+          <polygon id="boardBack" class="board-back" />
+          <polygon id="boardFrame" class="board-frame" />
+          <g id="hintLayer"></g>
+          <g id="piecesLayer"></g>
+        </svg>
+      </section>
+    </main>
+
+    <div id="clearOverlay" class="clear-overlay" hidden>
+      <section class="clear-card" role="dialog" aria-modal="true" aria-labelledby="clearTitle">
+        <p id="clearTitle" class="clear-title">クリア！</p>
+        <p class="clear-time">Time <span id="clearTime">00:00</span></p>
+        <button id="playAgainButton" type="button">もう一度</button>
+      </section>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
